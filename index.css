@@ -1,0 +1,179 @@
+:root {
+    --primary-color: #2e8b57; /* Verde Bosque */
+    --secondary-color: #f0f0f0; /* Gris Claro */
+    --text-color: #333;
+    --card-bg: #fff;
+    --neon-color: #0ff; /* Color para el brillo neón */
+}
+
+/* ----- GENERAL ----- */
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--secondary-color);
+    background-image: url('https://png.pngtree.com/thumb_back/fw800/background/20220217/pngtree-beautiful-hand-painted-green-garbage-collection-illustration-background-image_945238.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* HEADER (banner verde) */
+.main-header {
+  background: linear-gradient(135deg, rgba(46, 139, 87, 0.95), rgba(60, 179, 113, 0.9));
+  padding: 40px 20px;        /* espacio arriba y abajo */
+  margin: 20px;              /* espacio a los lados y abajo */
+  border-radius: 20px;       /* puntas redondas */
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+}
+
+
+.main-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.main-header p {
+  margin-top: 10px;
+  font-size: 1.2rem;
+}
+
+/* Contenedor principal */
+.container {
+  max-width: 1000px;  /* ancho máximo en PC */
+  margin: 30px auto;  /* centrado */
+  padding: 0 20px;    /* espacio en móvil */
+}
+
+/* Tarjeta */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+  color: #2e7d32;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+
+.neon-title {
+    margin: 0;
+    font-size: 3em;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 
+        0 0 7px #fff,
+        0 0 10px #fff,
+        0 0 20px var(--neon-color),
+        0 0 35px var(--neon-color),
+        0 0 50px var(--neon-color);
+    animation: neon-flicker 2s ease-in-out infinite alternate;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+@keyframes neon-flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.9; }
+}
+
+.subtitle {
+    font-size: 1.1em;
+    color: #e0e0e0;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* ----- MAIN ----- */
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* ----- CARDS ----- */
+.card {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 900px; /* límite para no ocupar todo */
+    margin: 20px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.section-title {
+    font-size: 2em;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+.image-container img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.5s ease-in-out;
+}
+
+.image-container img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* ----- RESPONSIVE ----- */
+@media (min-width: 768px) {
+    .content-wrapper {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .content-wrapper p {
+        flex: 1;
+        padding-right: 30px;
+    }
+    .image-container {
+        flex: 0 0 350px;
+    }
+    #transformando .content-wrapper,
+    #cuidado .content-wrapper {
+        flex-direction: row-reverse;
+    }
+    .neon-title { font-size: 4em; }
+    .subtitle { font-size: 1.3em; }
+}
+
+@media (max-width: 767px) {
+    .header-content {
+        width: 95%;
+        padding: 15px 20px;
+    }
+    .neon-title { font-size: 2em; }
+    .subtitle { font-size: 1em; }
+    .card { padding: 20px; }
+}
